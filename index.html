@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Klub Karate Dojo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header id="home">
+    <h1>Klub Karate Dojo</h1>
+    <p>Siła • Dyscyplina • Szacunek</p>
+</header>
+
+<nav>
+    <a href="#onas">O nas</a>
+    <a href="#treningi">Treningi</a>
+    <a href="#galeria">Galeria</a>
+    <a href="#kontakt">Kontakt</a>
+</nav>
+
+<section id="onas">
+    <h2>O nas</h2>
+    <div id="onas-content"></div>
+</section>
+
+<section id="treningi">
+    <h2>Treningi</h2>
+    <div id="treningi-content"></div>
+</section>
+
+<section id="galeria">
+    <h2>Galeria</h2>
+    <div class="gallery" id="gallery-container"></div>
+</section>
+
+<section id="kontakt">
+    <h2>Kontakt</h2>
+    <div id="kontakt-content"></div>
+</section>
+
+<script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+<script>
+async function loadMarkdown(file, containerId) {
+    const response = await fetch(file);
+    const text = await response.text();
+    document.getElementById(containerId).innerHTML = marked.parse(text);
+}
+
+async function loadGallery() {
+    const gallery = document.getElementById("gallery-container");
+    gallery.innerHTML = `<p>Dodaj zdjęcia przez panel admina</p>`;
+}
+
+loadMarkdown("content/onas.md", "onas-content");
+loadMarkdown("content/treningi.md", "treningi-content");
+loadMarkdown("content/kontakt.md", "kontakt-content");
+loadGallery();
+</script>
+
+</body>
+</html>

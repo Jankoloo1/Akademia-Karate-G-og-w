@@ -1,0 +1,42 @@
+backend:
+  name: git-gateway
+  branch: main
+
+media_folder: "images/gallery"
+public_folder: "/images/gallery"
+
+collections:
+  - name: "onas"
+    label: "O nas"
+    files:
+      - file: "content/onas.md"
+        label: "O nas"
+        name: "onas"
+        fields:
+          - { label: "Treść", name: "body", widget: "markdown" }
+
+  - name: "treningi"
+    label: "Treningi"
+    files:
+      - file: "content/treningi.md"
+        label: "Treningi"
+        name: "treningi"
+        fields:
+          - { label: "Treść", name: "body", widget: "markdown" }
+
+  - name: "kontakt"
+    label: "Kontakt"
+    files:
+      - file: "content/kontakt.md"
+        label: "Kontakt"
+        name: "kontakt"
+        fields:
+          - { label: "Treść", name: "body", widget: "markdown" }
+
+  - name: "galeria"
+    label: "Galeria"
+    folder: "images/gallery"
+    create: true
+    slug: "{{slug}}"
+    fields:
+      - { label: "Zdjęcie", name: "image", widget: "image" }
